@@ -63,7 +63,7 @@ The Retry button is disabled and a final message is shown.
 
 ## How to run it
 
-You need Node.js 20 or newer.
+You need Node.js 20.19 or newer.
 
 ```bash
 git clone <repo-url>
@@ -131,7 +131,7 @@ The components only show things. Validation, formatting and payment logic are in
 - Card numbers are only checked for type and length. A Luhn check was not asked for, so it is not added.
 - Accepted cards are Visa (starts with 4), Mastercard (51-55 or 2221-2720) and Amex (34 or 37). Visa and Mastercard need 16 digits, Amex needs 15.
 - A card is valid until the end of its expiry month, so a card expiring this month is still accepted.
-- The amount must be more than 0 and at most 10,00,000, with up to 2 decimal places.
+- The amount must be more than 0 and at most 1,000,000, with up to 2 decimal places.
 - "Max 3 retries" is taken as 3 attempts in total (the first try plus 2 retries).
 - A retry is treated as the same transaction: it keeps the same ID and stays as one row in the history.
 - For safety, the full card number and CVV are never stored. The history only keeps the last 4 digits and the card type.
