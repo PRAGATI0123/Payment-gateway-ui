@@ -21,7 +21,7 @@ export function CardInput({ value, error, cardType, onChange, onBlur }: CardInpu
       onChange={onChange}
       onBlur={onBlur}
       inputMode="numeric"
-      autoComplete="cc-number"
+      autoComplete="off"
       placeholder="1234 5678 9012 3456"
       addon={<CardBadge cardType={cardType} />}
     />

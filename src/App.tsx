@@ -29,6 +29,10 @@ function App() {
       <header className="app-header">
         <h1>Payment Gateway</h1>
         <p>Enter your card details to complete the payment.</p>
+        <p className="demo-notice">
+          <strong>Demo project.</strong> No real payment is made and nothing is sent anywhere. Do
+          not enter a real card. Use a test number like 4242 4242 4242 4242.
+        </p>
       </header>
 
       {status === 'idle' ? (

@@ -47,6 +47,16 @@ body {
   color: var(--color-muted);
 }
 
+.app-header .demo-notice {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  font-size: 0.9rem;
+}
+
 .payment-layout {
   display: grid;
   gap: 24px;

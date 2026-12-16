@@ -139,6 +139,7 @@ The components only show things. Validation, formatting and payment logic are in
 - For safety, the full card number and CVV are never stored. The history only keeps the last 4 digits and the card type.
 - If the page is closed while a payment is processing, that payment is shown as timed out (interrupted) the next time the app is opened, because its real result is unknown.
 - Network errors (browser offline) are shown as a failed payment and can be retried.
+- Browser card autofill is turned off and the page shows a "demo project" notice, because this is a demo and real card details should never be typed into it.
 
 ## What is not done
 

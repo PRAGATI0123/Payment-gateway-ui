@@ -49,7 +49,7 @@ export function PaymentForm({ onValidSubmit, focusOnMount = false }: PaymentForm
           error={getFieldError('cardholderName')}
           onChange={(value) => handleChange('cardholderName', value)}
           onBlur={() => handleBlur('cardholderName')}
-          autoComplete="cc-name"
+          autoComplete="off"
           placeholder="Name on card"
           inputRef={nameInputRef}
         />
@@ -71,7 +71,7 @@ export function PaymentForm({ onValidSubmit, focusOnMount = false }: PaymentForm
             onChange={(value) => handleChange('expiry', value)}
             onBlur={() => handleBlur('expiry')}
             inputMode="numeric"
-            autoComplete="cc-exp"
+            autoComplete="off"
             placeholder="MM/YY"
             maxLength={5}
           />
@@ -84,7 +84,7 @@ export function PaymentForm({ onValidSubmit, focusOnMount = false }: PaymentForm
             onChange={(value) => handleChange('cvv', value)}
             onBlur={() => handleBlur('cvv')}
             inputMode="numeric"
-            autoComplete="cc-csc"
+            autoComplete="off"
             placeholder={cardType === 'amex' ? '4 digits' : '3 digits'}
             maxLength={4}
           />
