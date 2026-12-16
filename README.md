@@ -4,7 +4,9 @@ A payment page made with React and TypeScript. You enter card details and an amo
 
 There is no real backend. The gateway is a function in the frontend that waits a little and then returns a random result, so every situation (success, failure, slow response) can be tested.
 
-**Live demo:** _link will be added after deployment_
+**Live demo:** https://payment-gateway-ui-psi.vercel.app/
+
+**Repository:** https://github.com/PRAGATI0123/Payment-gateway-ui
 
 ## Screenshots
 
@@ -66,8 +68,8 @@ The Retry button is disabled and a final message is shown.
 You need Node.js 20.19 or newer.
 
 ```bash
-git clone <repo-url>
-cd payment-gateway-project
+git clone https://github.com/PRAGATI0123/Payment-gateway-ui.git
+cd Payment-gateway-ui
 npm install
 npm run dev
 ```
