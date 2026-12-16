@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { PaymentForm } from './components/PaymentForm';
 import { StatusScreen } from './components/StatusScreen';
 import { TransactionHistory } from './components/TransactionHistory';
@@ -15,6 +16,14 @@ function App() {
     startNewPayment,
   } = usePayment();
 
+  // Focus the form only when coming back from a result, not on the first page load.
+  const [focusFormOnShow, setFocusFormOnShow] = useState(false);
+
+  function handleNewPayment() {
+    setFocusFormOnShow(true);
+    startNewPayment();
+  }
+
   return (
     <main className="app">
       <header className="app-header">
@@ -23,7 +32,7 @@ function App() {
       </header>
 
       {status === 'idle' ? (
-        <PaymentForm onValidSubmit={pay} />
+        <PaymentForm onValidSubmit={pay} focusOnMount={focusFormOnShow} />
       ) : (
         <StatusScreen
           status={status}
@@ -32,7 +41,7 @@ function App() {
           canRetry={canRetry}
           retriesExhausted={retriesExhausted}
           onRetry={retry}
-          onNewPayment={startNewPayment}
+          onNewPayment={handleNewPayment}
         />
       )}
 

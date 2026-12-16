@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Transaction } from '../types/payment';
 import { formatAmount } from '../utils/currency';
 import { formatDateTime } from '../utils/dateUtils';
@@ -12,13 +13,22 @@ interface TransactionDetailsProps {
 
 // Full details of one past transaction.
 export function TransactionDetails({ transaction, onBack }: TransactionDetailsProps) {
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  // The clicked row has been replaced by this view, so focus its heading.
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
     <div className="transaction-details">
       <button type="button" className="back-button" onClick={onBack}>
         <span aria-hidden="true">← </span>Back to all transactions
       </button>
 
-      <h2>Transaction details</h2>
+      <h2 ref={headingRef} tabIndex={-1} className="focus-heading">
+        Transaction details
+      </h2>
 
       <dl className="details-list">
         <div>

@@ -4,6 +4,9 @@ import { getDigitsOnly } from './cardUtils';
 // A payment can be tried at most 3 times (first try + 2 retries).
 export const MAX_ATTEMPTS = 3;
 
+// After this long on the processing screen we tell the user it's slower than usual.
+export const SLOW_PAYMENT_NOTICE_MS = 3000;
+
 // Text shown for each status in the history list and details.
 export const STATUS_LABELS: Record<PaymentStatus, string> = {
   idle: 'Idle',

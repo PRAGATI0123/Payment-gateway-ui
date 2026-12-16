@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 interface TextFieldProps {
   id: string;
@@ -13,6 +13,7 @@ interface TextFieldProps {
   placeholder?: string;
   maxLength?: number;
   addon?: ReactNode; // extra content shown inside the input, e.g. the card badge
+  inputRef?: Ref<HTMLInputElement>; // lets the parent focus this input
 }
 
 // A labelled input with its error message underneath.
@@ -29,6 +30,7 @@ export function TextField({
   placeholder,
   maxLength,
   addon,
+  inputRef,
 }: TextFieldProps) {
   const errorId = `${id}-error`;
   const hasError = error !== '';
@@ -42,8 +44,10 @@ export function TextField({
       <label htmlFor={id}>{label}</label>
       <div className="field-input-wrap">
         <input
+          ref={inputRef}
           id={id}
           name={id}
+          required
           type={type}
           inputMode={inputMode}
           autoComplete={autoComplete}

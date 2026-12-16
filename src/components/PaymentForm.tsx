@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { usePaymentForm } from '../hooks/usePaymentForm';
 import type { PaymentFormValues } from '../types/payment';
 import { AmountField } from './AmountField';
@@ -7,9 +8,18 @@ import { TextField } from './TextField';
 
 interface PaymentFormProps {
   onValidSubmit: (values: PaymentFormValues) => void;
+  focusOnMount?: boolean; // true when coming back from a result screen
 }
 
-export function PaymentForm({ onValidSubmit }: PaymentFormProps) {
+export function PaymentForm({ onValidSubmit, focusOnMount = false }: PaymentFormProps) {
+  const nameInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (focusOnMount) {
+      nameInputRef.current?.focus();
+    }
+  }, [focusOnMount]);
+
   const {
     values,
     cardType,
@@ -41,6 +51,7 @@ export function PaymentForm({ onValidSubmit }: PaymentFormProps) {
           onBlur={() => handleBlur('cardholderName')}
           autoComplete="cc-name"
           placeholder="Name on card"
+          inputRef={nameInputRef}
         />
 
         <CardInput
@@ -88,9 +99,19 @@ export function PaymentForm({ onValidSubmit }: PaymentFormProps) {
           onBlur={() => handleBlur('amount')}
         />
 
-        <button type="submit" className="pay-button" disabled={!isValid}>
+        <button
+          type="submit"
+          className="pay-button"
+          disabled={!isValid}
+          aria-describedby={isValid ? undefined : 'pay-hint'}
+        >
           {payLabel}
         </button>
+        {!isValid && (
+          <p id="pay-hint" className="form-hint">
+            Fill in all fields correctly to enable payment.
+          </p>
+        )}
       </form>
     </div>
   );

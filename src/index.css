@@ -163,6 +163,19 @@ body {
   cursor: not-allowed;
 }
 
+.form-hint {
+  margin: -6px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* Headings that receive focus from code (tabIndex -1) don't need a focus ring:
+   they are not clickable, focus is only moved there so screen readers read them. */
+.focus-heading:focus {
+  outline: none;
+}
+
 /* ---------- Status screen ---------- */
 .status-card {
   display: flex;
@@ -247,6 +260,20 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Users who turned on "reduce motion" in their OS get a much slower spinner. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}
+
+.slow-notice {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #92400e;
 }
 
 .status-icon {

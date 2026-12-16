@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useTransactionHistory } from '../hooks/useTransactionHistory';
 import { formatAmount } from '../utils/currency';
 import { formatDateTime } from '../utils/dateUtils';
@@ -8,6 +9,21 @@ import { TransactionDetails } from './TransactionDetails';
 export function TransactionHistory() {
   const { history, selectedTransaction, selectTransaction, clearSelectedTransaction } =
     useTransactionHistory();
+
+  // Remember which row was opened, so focus can go back to it after "Back".
+  const [lastOpenedId, setLastOpenedId] = useState<string | null>(null);
+  const lastOpenedRowRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (selectedTransaction === null) {
+      lastOpenedRowRef.current?.focus();
+    }
+  }, [selectedTransaction]);
+
+  function openTransaction(id: string) {
+    setLastOpenedId(id);
+    selectTransaction(id);
+  }
 
   if (selectedTransaction) {
     return (
@@ -30,7 +46,8 @@ export function TransactionHistory() {
               <button
                 type="button"
                 className="history-item"
-                onClick={() => selectTransaction(transaction.id)}
+                ref={transaction.id === lastOpenedId ? lastOpenedRowRef : undefined}
+                onClick={() => openTransaction(transaction.id)}
               >
                 <span className="history-id">{transaction.id}</span>
                 <span className="history-amount">

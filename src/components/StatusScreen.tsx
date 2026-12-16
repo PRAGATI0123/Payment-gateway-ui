@@ -1,6 +1,7 @@
-import type { PaymentOutcome, PaymentStatus, Transaction } from '../types/payment';
-import { formatAmount } from '../utils/currency';
-import { isRetryableStatus, MAX_ATTEMPTS } from '../utils/paymentUtils';
+import type { PaymentStatus, Transaction } from '../types/payment';
+import { MAX_ATTEMPTS } from '../utils/paymentUtils';
+import { ProcessingView } from './ProcessingView';
+import { ResultView } from './ResultView';
 
 interface StatusScreenProps {
   status: PaymentStatus;
@@ -12,13 +13,7 @@ interface StatusScreenProps {
   onNewPayment: () => void;
 }
 
-const OUTCOME_CONTENT: Record<PaymentOutcome, { title: string; icon: string }> = {
-  success: { title: 'Payment successful', icon: '✓' },
-  failed: { title: 'Payment failed', icon: '✕' },
-  timeout: { title: 'Payment timed out', icon: '!' },
-};
-
-// Shows the processing state, then a different result screen for each outcome.
+// Picks the right screen for the current payment status.
 export function StatusScreen({
   status,
   message,
@@ -35,62 +30,19 @@ export function StatusScreen({
   const attemptLabel = transaction ? `Attempt ${transaction.attempts} of ${MAX_ATTEMPTS}` : '';
 
   if (status === 'processing') {
-    return (
-      <section className="status-card" role="status">
-        <div className="spinner" aria-hidden="true" />
-        <h2>Processing your payment…</h2>
-        <p className="attempt-count">{attemptLabel}</p>
-        <p className="status-message">Please don't close or refresh this page.</p>
-      </section>
-    );
+    return <ProcessingView attemptLabel={attemptLabel} />;
   }
 
-  const content = OUTCOME_CONTENT[status];
-  const showRetryButton = isRetryableStatus(status);
-
   return (
-    <section className={`status-card status-${status}`}>
-      <div className="status-icon" aria-hidden="true">
-        {content.icon}
-      </div>
-      <h2>{content.title}</h2>
-      <p className="attempt-count">{attemptLabel}</p>
-      <p className="status-message">{message}</p>
-
-      {retriesExhausted && (
-        <p className="final-failure">
-          We couldn't complete this payment after {MAX_ATTEMPTS} attempts. Please try again later
-          or use a different card.
-        </p>
-      )}
-
-      {transaction && (
-        <dl className="status-details">
-          <div>
-            <dt>Amount</dt>
-            <dd>{formatAmount(transaction.amount, transaction.currency)}</dd>
-          </div>
-          <div>
-            <dt>Transaction ID</dt>
-            <dd className="transaction-id">{transaction.id}</dd>
-          </div>
-        </dl>
-      )}
-
-      <div className="status-actions">
-        {showRetryButton && (
-          <button type="button" className="pay-button" onClick={onRetry} disabled={!canRetry}>
-            Retry payment
-          </button>
-        )}
-        <button
-          type="button"
-          className={showRetryButton ? 'secondary-button' : 'pay-button'}
-          onClick={onNewPayment}
-        >
-          Make another payment
-        </button>
-      </div>
-    </section>
+    <ResultView
+      outcome={status}
+      message={message}
+      attemptLabel={attemptLabel}
+      transaction={transaction}
+      canRetry={canRetry}
+      retriesExhausted={retriesExhausted}
+      onRetry={onRetry}
+      onNewPayment={onNewPayment}
+    />
   );
 }
