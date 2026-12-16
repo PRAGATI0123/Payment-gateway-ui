@@ -3,7 +3,16 @@ import { StatusScreen } from './components/StatusScreen';
 import { usePayment } from './hooks/usePayment';
 
 function App() {
-  const { status, message, currentTransaction, pay, startNewPayment } = usePayment();
+  const {
+    status,
+    message,
+    currentTransaction,
+    canRetry,
+    retriesExhausted,
+    pay,
+    retry,
+    startNewPayment,
+  } = usePayment();
 
   return (
     <main className="app">
@@ -19,6 +28,9 @@ function App() {
           status={status}
           message={message}
           transaction={currentTransaction}
+          canRetry={canRetry}
+          retriesExhausted={retriesExhausted}
+          onRetry={retry}
           onNewPayment={startNewPayment}
         />
       )}

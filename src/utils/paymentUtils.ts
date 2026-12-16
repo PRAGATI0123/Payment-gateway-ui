@@ -1,5 +1,17 @@
-import type { PaymentFormValues, PaymentPayload } from '../types/payment';
+import type { PaymentFormValues, PaymentPayload, PaymentStatus } from '../types/payment';
 import { getDigitsOnly } from './cardUtils';
+
+// A payment can be tried at most 3 times (first try + 2 retries).
+export const MAX_ATTEMPTS = 3;
+
+// Only failed or timed-out payments can be retried.
+export function isRetryableStatus(status: PaymentStatus): boolean {
+  return status === 'failed' || status === 'timeout';
+}
+
+export function canRetryPayment(status: PaymentStatus, attempts: number): boolean {
+  return isRetryableStatus(status) && attempts < MAX_ATTEMPTS;
+}
 
 // Turns what the user typed into the clean data the gateway expects.
 export function buildPaymentPayload(

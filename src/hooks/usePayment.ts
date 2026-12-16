@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { NetworkError, processPayment } from '../services/mockGateway';
 import { usePaymentStore } from '../store/paymentStore';
 import type {
@@ -6,7 +7,7 @@ import type {
   PaymentPayload,
   PaymentResult,
 } from '../types/payment';
-import { buildPaymentPayload } from '../utils/paymentUtils';
+import { buildPaymentPayload, canRetryPayment, isRetryableStatus } from '../utils/paymentUtils';
 import { createTransaction } from '../utils/transactionUtils';
 
 // The frontend stops waiting for the gateway after 6 seconds.
@@ -64,6 +65,14 @@ export function usePayment() {
   const completePayment = usePaymentStore((state) => state.completePayment);
   const resetPayment = usePaymentStore((state) => state.resetPayment);
 
+  // The last payload, kept only in memory so a retry can resend it.
+  // It holds the card number and CVV, so it never goes into the store or localStorage.
+  const payloadRef = useRef<PaymentPayload | null>(null);
+
+  const attempts = currentTransaction?.attempts ?? 0;
+  const canRetry = canRetryPayment(status, attempts);
+  const retriesExhausted = isRetryableStatus(status) && !canRetry;
+
   // Sends one attempt to the gateway and cancels it if it takes longer than 6 seconds.
   async function sendPayment(payload: PaymentPayload) {
     const controller = new AbortController();
@@ -88,14 +97,42 @@ export function usePayment() {
 
     // One ID per payment, created before the first attempt (idempotency key).
     const payload = buildPaymentPayload(values, crypto.randomUUID());
+    payloadRef.current = payload;
 
     startProcessing(createTransaction(payload, 1));
     await sendPayment(payload);
   }
 
+  async function retry() {
+    const { status: latestStatus, currentTransaction: latestTransaction } =
+      usePaymentStore.getState();
+    const payload = payloadRef.current;
+
+    if (latestTransaction === null || payload === null) {
+      return;
+    }
+    if (!canRetryPayment(latestStatus, latestTransaction.attempts)) {
+      return; // not failed/timed out, or all 3 attempts are used
+    }
+
+    // Same payload = same transaction ID, so history updates the same row.
+    startProcessing(createTransaction(payload, latestTransaction.attempts + 1));
+    await sendPayment(payload);
+  }
+
   function startNewPayment() {
+    payloadRef.current = null; // forget the card details
     resetPayment();
   }
 
-  return { status, message, currentTransaction, pay, startNewPayment };
+  return {
+    status,
+    message,
+    currentTransaction,
+    canRetry,
+    retriesExhausted,
+    pay,
+    retry,
+    startNewPayment,
+  };
 }
