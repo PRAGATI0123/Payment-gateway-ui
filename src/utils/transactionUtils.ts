@@ -1,5 +1,27 @@
-import type { PaymentPayload, Transaction } from '../types/payment';
-import { detectCardType, getLast4 } from './cardUtils';
+import type { CardType, PaymentPayload, Transaction } from '../types/payment';
+import { CARD_TYPE_LABELS, detectCardType, getLast4 } from './cardUtils';
+
+// "VISA •••• 4242"
+export function getMaskedCard(cardType: CardType, last4: string): string {
+  const brand = CARD_TYPE_LABELS[cardType] || 'Card';
+  return `${brand} •••• ${last4}`;
+}
+
+// Runs every time history is saved to localStorage.
+// A payment still "processing" when the page closes never got an answer,
+// so it is saved as timed out instead of staying "processing" forever.
+export function prepareHistoryForStorage(history: Transaction[]): Transaction[] {
+  return history.map(
+    (transaction): Transaction =>
+      transaction.status === 'processing'
+        ? {
+            ...transaction,
+            status: 'timeout',
+            failureReason: 'Interrupted: the page was closed before the gateway responded',
+          }
+        : transaction,
+  );
+}
 
 // Builds the history record for a payment attempt.
 // Only safe details are kept: no full card number and no CVV.

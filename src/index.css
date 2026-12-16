@@ -304,6 +304,153 @@ body {
   word-break: break-all;
 }
 
+/* ---------- Transaction history ---------- */
+.history-section {
+  margin-top: 32px;
+  padding: 24px;
+  background: var(--color-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.history-section h2 {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+}
+
+.history-empty {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--color-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.history-item:hover {
+  border-color: var(--color-primary-light);
+}
+
+.history-item:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.history-id {
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.history-amount {
+  font-weight: 600;
+  text-align: right;
+}
+
+.history-date {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.history-item .status-badge {
+  justify-self: end;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.status-badge-success {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.status-badge-failed {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.status-badge-timeout {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.status-badge-processing,
+.status-badge-idle {
+  color: #3730a3;
+  background: #e0e7ff;
+}
+
+.back-button {
+  margin-bottom: 12px;
+  padding: 6px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.back-button:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 2px;
+}
+
+.details-list {
+  margin: 0;
+}
+
+.details-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.details-list div:last-child {
+  border-bottom: none;
+}
+
+.details-list dt {
+  color: var(--color-muted);
+}
+
+.details-list dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
 /* ---------- Card badge ---------- */
 .card-badge {
   padding: 4px 8px;

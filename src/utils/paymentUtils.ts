@@ -4,6 +4,15 @@ import { getDigitsOnly } from './cardUtils';
 // A payment can be tried at most 3 times (first try + 2 retries).
 export const MAX_ATTEMPTS = 3;
 
+// Text shown for each status in the history list and details.
+export const STATUS_LABELS: Record<PaymentStatus, string> = {
+  idle: 'Idle',
+  processing: 'Processing',
+  success: 'Success',
+  failed: 'Failed',
+  timeout: 'Timed out',
+};
+
 // Only failed or timed-out payments can be retried.
 export function isRetryableStatus(status: PaymentStatus): boolean {
   return status === 'failed' || status === 'timeout';

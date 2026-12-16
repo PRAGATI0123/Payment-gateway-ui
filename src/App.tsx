@@ -1,5 +1,6 @@
 import { PaymentForm } from './components/PaymentForm';
 import { StatusScreen } from './components/StatusScreen';
+import { TransactionHistory } from './components/TransactionHistory';
 import { usePayment } from './hooks/usePayment';
 
 function App() {
@@ -34,6 +35,8 @@ function App() {
           onNewPayment={startNewPayment}
         />
       )}
+
+      <TransactionHistory />
     </main>
   );
 }
