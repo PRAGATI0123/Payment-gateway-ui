@@ -9,6 +9,21 @@ export type Currency = 'INR' | 'USD';
 // The 5 states of the payment lifecycle (from the PDF).
 export type PaymentStatus = 'idle' | 'processing' | 'success' | 'failed' | 'timeout';
 
+// The final result of one payment attempt (a payment can't "end" as idle or processing).
+export type PaymentOutcome = Exclude<PaymentStatus, 'idle' | 'processing'>;
+
+// What the gateway sends back. The "status" field tells us which shape we have.
+export type GatewayResponse =
+  | { status: 'success'; transactionId: string }
+  | { status: 'failed'; transactionId: string; reason: string };
+
+// What the frontend saves after an attempt finishes.
+export interface PaymentResult {
+  outcome: PaymentOutcome;
+  message: string; // friendly text shown to the user
+  failureReason?: string;
+}
+
 // The data we send to the gateway when the user clicks "Pay".
 export interface PaymentPayload {
   transactionId: string; // same ID is reused for every retry
