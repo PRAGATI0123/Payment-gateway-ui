@@ -4,7 +4,7 @@ A payment page made with React and TypeScript. You enter card details and an amo
 
 There is no real backend. The gateway is a function in the frontend that waits a little and then returns a random result, so every situation (success, failure, slow response) can be tested.
 
-**Live demo:** https://payment-gateway-ui-psi.vercel.app/
+**Live demo:** https://pragati-payment-gateway-demo.vercel.app/
 
 **Repository:** https://github.com/PRAGATI0123/Payment-gateway-ui
 
