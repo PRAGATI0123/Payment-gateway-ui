@@ -47,6 +47,21 @@ export function getCvvLength(cardType: CardType): number {
   return cardType === 'amex' ? 4 : 3;
 }
 
+// Display names for the card badge and the card preview.
+export const CARD_TYPE_LABELS: Record<CardType, string> = {
+  visa: 'VISA',
+  mastercard: 'Mastercard',
+  amex: 'AMEX',
+  unknown: '',
+};
+
+// Split text into groups of up to 4 characters joined by a space.
+// "4242424242" -> "4242 4242 42"
+function groupInFours(text: string): string {
+  const groups = text.match(/.{1,4}/g);
+  return groups ? groups.join(' ') : '';
+}
+
 // Add a space after every 4 digits as the user types.
 // "4242424242424242" -> "4242 4242 4242 4242"
 export function formatCardNumber(value: string): string {
@@ -54,9 +69,17 @@ export function formatCardNumber(value: string): string {
   const maxLength = getCardNumberLength(cardType);
   const digits = getDigitsOnly(value).slice(0, maxLength);
 
-  // Split into groups of up to 4 digits, then join them with a space.
-  const groups = digits.match(/.{1,4}/g);
-  return groups ? groups.join(' ') : '';
+  return groupInFours(digits);
+}
+
+// Card number for the card preview: typed digits, then dots for the rest.
+// "4242 42" -> "4242 42•• •••• ••••"
+export function getPreviewCardNumber(cardNumber: string): string {
+  const cardType = detectCardType(cardNumber);
+  const digits = getDigitsOnly(cardNumber);
+  const padded = digits.padEnd(getCardNumberLength(cardType), '•');
+
+  return groupInFours(padded);
 }
 
 // Turn typed digits into MM/YY. "1228" -> "12/28"
