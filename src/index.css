@@ -163,11 +163,104 @@ body {
   cursor: not-allowed;
 }
 
-.form-message {
-  margin: 16px 0 0;
+/* ---------- Status screen ---------- */
+.status-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.status-card h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.status-message {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.status-card .pay-button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #e0e7ff;
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.status-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 50%;
+}
+
+.status-success .status-icon {
+  background: #16a34a;
+}
+
+.status-failed .status-icon {
+  background: var(--color-error);
+}
+
+.status-timeout .status-icon {
+  background: #d97706;
+}
+
+.status-details {
+  width: 100%;
+  margin: 8px 0 0;
   padding: 12px 16px;
-  background: #eef2ff;
+  text-align: left;
+  background: var(--color-bg);
   border-radius: var(--radius);
+}
+
+.status-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.status-details dt {
+  color: var(--color-muted);
+}
+
+.status-details dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.transaction-id {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
 }
 
 /* ---------- Card badge ---------- */
